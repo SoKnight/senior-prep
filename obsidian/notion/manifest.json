@@ -1,0 +1,717 @@
+{
+  "roots": [
+    {
+      "page_id": "96bd4a3759018212a333018c044ff4b6",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/1-96bd4a3759018212a333018c044ff4b6",
+      "title": "Этап 1. Для менти. До промежуточного мока",
+      "dir_name": "Этап 1. Для менти. До промежуточного мока"
+    },
+    {
+      "page_id": "99fd4a375901823d8beb0134f3fbc983",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/99fd4a375901823d8beb0134f3fbc983",
+      "title": "Чек лист для самопроверки перед промежуточным моком",
+      "dir_name": "Чек лист для самопроверки перед промежуточным моком"
+    },
+    {
+      "page_id": "935d4a37590183ebb8e7011abd9631fb",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/2-935d4a37590183ebb8e7011abd9631fb",
+      "title": "Этап 2. Для менти. После промежуточного мока",
+      "dir_name": "Этап 2. Для менти. После промежуточного мока"
+    },
+    {
+      "page_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/3-b4cd4a375901837eb30c01ffe6c5afe2",
+      "title": "Этап 3. Для менти. Трудоустройство",
+      "dir_name": "Этап 3. Для менти. Трудоустройство"
+    }
+  ],
+  "pages": {
+    "96bd4a3759018212a333018c044ff4b6": {
+      "page_id": "96bd4a3759018212a333018c044ff4b6",
+      "title": "Этап 1. Для менти. До промежуточного мока",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/1-96bd4a3759018212a333018c044ff4b6",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Этап 1. Для менти. До промежуточного мока.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": null,
+      "depth": 0,
+      "toggles_expanded": 0,
+      "child_urls": [
+        "https://wonderful-icebreaker-fc6.notion.site/50ed4a37590182bda66681bb97245746",
+        "https://wonderful-icebreaker-fc6.notion.site/99dd4a37590182cca834815a5d226f56"
+      ],
+      "exported_at": "2026-12-26T18:24:51.993882+00:00"
+    },
+    "99fd4a375901823d8beb0134f3fbc983": {
+      "page_id": "99fd4a375901823d8beb0134f3fbc983",
+      "title": "Чек лист для самопроверки перед промежуточным моком",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/99fd4a375901823d8beb0134f3fbc983",
+      "local_path": "Чек лист для самопроверки перед промежуточным моком/Чек лист для самопроверки перед промежуточным моком.md",
+      "root_id": "99fd4a375901823d8beb0134f3fbc983",
+      "parent_id": null,
+      "depth": 0,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:24:59.396153+00:00"
+    },
+    "935d4a37590183ebb8e7011abd9631fb": {
+      "page_id": "935d4a37590183ebb8e7011abd9631fb",
+      "title": "Этап 2. Для менти. После промежуточного мока",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/2-935d4a37590183ebb8e7011abd9631fb",
+      "local_path": "Этап 2. Для менти. После промежуточного мока/Этап 2. Для менти. После промежуточного мока.md",
+      "root_id": "935d4a37590183ebb8e7011abd9631fb",
+      "parent_id": null,
+      "depth": 0,
+      "toggles_expanded": 0,
+      "child_urls": [
+        "https://wonderful-icebreaker-fc6.notion.site/System-Design-dbfd4a375901834e8dff81a359c7e8f9"
+      ],
+      "exported_at": "2026-12-26T18:25:07.041789+00:00"
+    },
+    "b4cd4a375901837eb30c01ffe6c5afe2": {
+      "page_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "title": "Этап 3. Для менти. Трудоустройство",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/3-b4cd4a375901837eb30c01ffe6c5afe2",
+      "local_path": "Этап 3. Для менти. Трудоустройство/Этап 3. Для менти. Трудоустройство.md",
+      "root_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "parent_id": null,
+      "depth": 0,
+      "toggles_expanded": 0,
+      "child_urls": [
+        "https://wonderful-icebreaker-fc6.notion.site/p/418d4a375901805084b2cf6101d6771f",
+        "https://wonderful-icebreaker-fc6.notion.site/3dbd4a37590183c9ae6a0179408939d2",
+        "https://wonderful-icebreaker-fc6.notion.site/43ed4a375901809bb9b1eab9518f55e1",
+        "https://wonderful-icebreaker-fc6.notion.site/AI-408d4a37590180918f16e17f3517b03c"
+      ],
+      "exported_at": "2026-12-26T18:25:14.277595+00:00"
+    },
+    "50ed4a37590182bda66681bb97245746": {
+      "page_id": "50ed4a37590182bda66681bb97245746",
+      "title": "Материалы для самоподготовки, для тех, кто после курсов/с коммерческим опытом",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/50ed4a37590182bda66681bb97245746",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Материалы для самоподготовки, для тех, кто после курсов с коммерческим опытом.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "96bd4a3759018212a333018c044ff4b6",
+      "depth": 1,
+      "toggles_expanded": 0,
+      "child_urls": [
+        "https://wonderful-icebreaker-fc6.notion.site/Java-Core-32bd4a3759018307ac8501e350aea628",
+        "https://wonderful-icebreaker-fc6.notion.site/86fd4a37590182dcbe0c0113e3e254eb",
+        "https://wonderful-icebreaker-fc6.notion.site/Java-Memory-Model-9e0d4a37590183d3afd0017e8d9abb7f",
+        "https://wonderful-icebreaker-fc6.notion.site/Data-base-ad6d4a375901833999c9017cab4218f9",
+        "https://wonderful-icebreaker-fc6.notion.site/Spring-ddbd4a37590182f6bf08812fa36cca95",
+        "https://wonderful-icebreaker-fc6.notion.site/53fd4a37590183bebeb401df9fbb271f",
+        "https://wonderful-icebreaker-fc6.notion.site/99ad4a375901838ca2c081b515416c78",
+        "https://wonderful-icebreaker-fc6.notion.site/a17d4a375901838ebcdf813ccfc9eb46"
+      ],
+      "exported_at": "2026-12-26T18:25:21.236189+00:00"
+    },
+    "99dd4a37590182cca834815a5d226f56": {
+      "page_id": "99dd4a37590182cca834815a5d226f56",
+      "title": "Еще полезные материалы",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/99dd4a37590182cca834815a5d226f56",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Еще полезные материалы.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "96bd4a3759018212a333018c044ff4b6",
+      "depth": 1,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:25:27.780925+00:00"
+    },
+    "dbfd4a375901834e8dff81a359c7e8f9": {
+      "page_id": "dbfd4a375901834e8dff81a359c7e8f9",
+      "title": "System Design",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/System-Design-dbfd4a375901834e8dff81a359c7e8f9",
+      "local_path": "Этап 2. Для менти. После промежуточного мока/System Design.md",
+      "root_id": "935d4a37590183ebb8e7011abd9631fb",
+      "parent_id": "935d4a37590183ebb8e7011abd9631fb",
+      "depth": 1,
+      "toggles_expanded": 0,
+      "child_urls": [
+        "https://wonderful-icebreaker-fc6.notion.site/d3dd4a375901823f8c69014c2048328f",
+        "https://wonderful-icebreaker-fc6.notion.site/832d4a37590182dda12081fd968b99b5",
+        "https://wonderful-icebreaker-fc6.notion.site/7ebd4a37590182018672019583c6e49c",
+        "https://wonderful-icebreaker-fc6.notion.site/84ad4a37590182409c3d01c50ce1b29b",
+        "https://wonderful-icebreaker-fc6.notion.site/401d4a375901804a81bbf3f0651083ad",
+        "https://wonderful-icebreaker-fc6.notion.site/401d4a37590180d9a7e5dbcf666655b5"
+      ],
+      "exported_at": "2026-12-26T18:25:35.774660+00:00"
+    },
+    "418d4a375901805084b2cf6101d6771f": {
+      "page_id": "418d4a375901805084b2cf6101d6771f",
+      "title": "Гайд: Трудоустройство менти",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/p/418d4a375901805084b2cf6101d6771f",
+      "local_path": "Этап 3. Для менти. Трудоустройство/Гайд Трудоустройство менти.md",
+      "root_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "parent_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "depth": 1,
+      "toggles_expanded": 0,
+      "child_urls": [
+        "https://wonderful-icebreaker-fc6.notion.site/604d4a37590182e1bc0c81708e4db371",
+        "https://wonderful-icebreaker-fc6.notion.site/475d4a37590183978f9b811665a09016",
+        "https://wonderful-icebreaker-fc6.notion.site/ed1d4a37590183818654811d3c6ecbd0",
+        "https://wonderful-icebreaker-fc6.notion.site/e7fd4a37590183dcae8701128e025cf6"
+      ],
+      "exported_at": "2026-12-26T18:25:43.284714+00:00"
+    },
+    "408d4a37590180918f16e17f3517b03c": {
+      "page_id": "408d4a37590180918f16e17f3517b03c",
+      "title": "Архив: AI и ИИ-агенты",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/AI-408d4a37590180918f16e17f3517b03c",
+      "local_path": "Этап 3. Для менти. Трудоустройство/Архив AI и ИИ-агенты.md",
+      "root_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "parent_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "depth": 1,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:26:10.835827+00:00"
+    },
+    "86fd4a37590182dcbe0c0113e3e254eb": {
+      "page_id": "86fd4a37590182dcbe0c0113e3e254eb",
+      "title": "Многопоточность",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/86fd4a37590182dcbe0c0113e3e254eb",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Многопоточность.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "50ed4a37590182bda66681bb97245746",
+      "depth": 2,
+      "toggles_expanded": 0,
+      "child_urls": [
+        "https://wonderful-icebreaker-fc6.notion.site/d45d4a37590183faa30e812dff724c42",
+        "https://wonderful-icebreaker-fc6.notion.site/Atomic-3d5d4a37590183a285ea01a737217643",
+        "https://wonderful-icebreaker-fc6.notion.site/e6ed4a3759018279960a817f0310c364",
+        "https://wonderful-icebreaker-fc6.notion.site/ExecutorService-171d4a3759018233bb0401f1a3ce5e2a",
+        "https://wonderful-icebreaker-fc6.notion.site/Future-cd4d4a37590183b79af50159a37703d9"
+      ],
+      "exported_at": "2026-12-26T18:26:30.311465+00:00"
+    },
+    "9e0d4a37590183d3afd0017e8d9abb7f": {
+      "page_id": "9e0d4a37590183d3afd0017e8d9abb7f",
+      "title": "Java Memory Model",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/Java-Memory-Model-9e0d4a37590183d3afd0017e8d9abb7f",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Java Memory Model.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "50ed4a37590182bda66681bb97245746",
+      "depth": 2,
+      "toggles_expanded": 0,
+      "child_urls": [
+        "https://wonderful-icebreaker-fc6.notion.site/Java-Memory-Model-c0fd4a37590183cab0a8813188e2af5a"
+      ],
+      "exported_at": "2026-12-26T18:26:36.022924+00:00"
+    },
+    "ad6d4a375901833999c9017cab4218f9": {
+      "page_id": "ad6d4a375901833999c9017cab4218f9",
+      "title": "Data base",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/Data-base-ad6d4a375901833999c9017cab4218f9",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Data base.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "50ed4a37590182bda66681bb97245746",
+      "depth": 2,
+      "toggles_expanded": 2,
+      "child_urls": [
+        "https://wonderful-icebreaker-fc6.notion.site/b8dd4a375901829fa32681caaaf8fa31",
+        "https://wonderful-icebreaker-fc6.notion.site/843d4a37590182b1bf53815997d8d730",
+        "https://wonderful-icebreaker-fc6.notion.site/632d4a375901826cbb4501931406605d",
+        "https://wonderful-icebreaker-fc6.notion.site/7abd4a3759018235a89181f28907fa10",
+        "https://wonderful-icebreaker-fc6.notion.site/b57d4a37590182878eb881fbe0116f84"
+      ],
+      "exported_at": "2026-12-26T18:26:50.096271+00:00"
+    },
+    "ddbd4a37590182f6bf08812fa36cca95": {
+      "page_id": "ddbd4a37590182f6bf08812fa36cca95",
+      "title": "Spring",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/Spring-ddbd4a37590182f6bf08812fa36cca95",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Spring.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "50ed4a37590182bda66681bb97245746",
+      "depth": 2,
+      "toggles_expanded": 15,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:27:01.426540+00:00"
+    },
+    "53fd4a37590183bebeb401df9fbb271f": {
+      "page_id": "53fd4a37590183bebeb401df9fbb271f",
+      "title": "Микросервисная архитектура",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/53fd4a37590183bebeb401df9fbb271f",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Микросервисная архитектура.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "50ed4a37590182bda66681bb97245746",
+      "depth": 2,
+      "toggles_expanded": 12,
+      "child_urls": [
+        "https://wonderful-icebreaker-fc6.notion.site/HighLoad-and-HighAvailability-787d4a375901821ea53301d8af7e6ffb",
+        "https://wonderful-icebreaker-fc6.notion.site/3d0d4a3759018244994081829643be2c",
+        "https://wonderful-icebreaker-fc6.notion.site/CI-CD-47ed4a375901824f86a481b1780474b0"
+      ],
+      "exported_at": "2026-12-26T18:27:15.117229+00:00"
+    },
+    "a17d4a375901838ebcdf813ccfc9eb46": {
+      "page_id": "a17d4a375901838ebcdf813ccfc9eb46",
+      "title": "Ревью кода",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/a17d4a375901838ebcdf813ccfc9eb46",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Ревью кода.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "50ed4a37590182bda66681bb97245746",
+      "depth": 2,
+      "toggles_expanded": 0,
+      "child_urls": [
+        "https://wonderful-icebreaker-fc6.notion.site/c2dd4a37590183f6a3d681a34052434c",
+        "https://wonderful-icebreaker-fc6.notion.site/a9dd4a37590182fd972c01db4ee9ac53",
+        "https://wonderful-icebreaker-fc6.notion.site/fcbd4a37590183d4baee01266a3cbf60",
+        "https://wonderful-icebreaker-fc6.notion.site/858d4a375901830599c801100b3379cd"
+      ],
+      "exported_at": "2026-12-26T18:27:35.302013+00:00"
+    },
+    "401d4a375901804a81bbf3f0651083ad": {
+      "page_id": "401d4a375901804a81bbf3f0651083ad",
+      "title": "Полезные видео",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/401d4a375901804a81bbf3f0651083ad",
+      "local_path": "Этап 2. Для менти. После промежуточного мока/Полезные видео.md",
+      "root_id": "935d4a37590183ebb8e7011abd9631fb",
+      "parent_id": "dbfd4a375901834e8dff81a359c7e8f9",
+      "depth": 2,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:28:45.857041+00:00"
+    },
+    "401d4a37590180d9a7e5dbcf666655b5": {
+      "page_id": "401d4a37590180d9a7e5dbcf666655b5",
+      "title": "Вопросы с собеседований",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/401d4a37590180d9a7e5dbcf666655b5",
+      "local_path": "Этап 2. Для менти. После промежуточного мока/Вопросы с собеседований.md",
+      "root_id": "935d4a37590183ebb8e7011abd9631fb",
+      "parent_id": "dbfd4a375901834e8dff81a359c7e8f9",
+      "depth": 2,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:28:55.521045+00:00"
+    },
+    "604d4a37590182e1bc0c81708e4db371": {
+      "page_id": "604d4a37590182e1bc0c81708e4db371",
+      "title": "Софтовые вопросы",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/604d4a37590182e1bc0c81708e4db371",
+      "local_path": "Этап 3. Для менти. Трудоустройство/Софтовые вопросы.md",
+      "root_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "parent_id": "418d4a375901805084b2cf6101d6771f",
+      "depth": 2,
+      "toggles_expanded": 2,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:29:03.262196+00:00"
+    },
+    "475d4a37590183978f9b811665a09016": {
+      "page_id": "475d4a37590183978f9b811665a09016",
+      "title": "Как откликаться",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/475d4a37590183978f9b811665a09016",
+      "local_path": "Этап 3. Для менти. Трудоустройство/Как откликаться.md",
+      "root_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "parent_id": "418d4a375901805084b2cf6101d6771f",
+      "depth": 2,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:29:12.015876+00:00"
+    },
+    "e7fd4a37590183dcae8701128e025cf6": {
+      "page_id": "e7fd4a37590183dcae8701128e025cf6",
+      "title": "Как рефакторить резюме",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/e7fd4a37590183dcae8701128e025cf6",
+      "local_path": "Этап 3. Для менти. Трудоустройство/Как рефакторить резюме.md",
+      "root_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "parent_id": "418d4a375901805084b2cf6101d6771f",
+      "depth": 2,
+      "toggles_expanded": 2,
+      "child_urls": [
+        "https://wonderful-icebreaker-fc6.notion.site/Senior-5bed4a375901837a9c0c81be50683beb"
+      ],
+      "exported_at": "2026-12-26T18:29:29.020446+00:00"
+    },
+    "d54d4a375901834589a981c8538b9b2f": {
+      "page_id": "d54d4a375901834589a981c8538b9b2f",
+      "title": "Garbage Collector",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/Garbage-Collector-d54d4a375901834589a981c8538b9b2f",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Garbage Collector.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "32bd4a3759018307ac8501e350aea628",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:29:57.714153+00:00"
+    },
+    "e6ed4a3759018279960a817f0310c364": {
+      "page_id": "e6ed4a3759018279960a817f0310c364",
+      "title": "Проблемы в многопоточности и способы их решения",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/e6ed4a3759018279960a817f0310c364",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Проблемы в многопоточности и способы их решения.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "86fd4a37590182dcbe0c0113e3e254eb",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:30:16.776729+00:00"
+    },
+    "cd4d4a37590183b79af50159a37703d9": {
+      "page_id": "cd4d4a37590183b79af50159a37703d9",
+      "title": "Future",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/Future-cd4d4a37590183b79af50159a37703d9",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Future.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "86fd4a37590182dcbe0c0113e3e254eb",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:30:37.220694+00:00"
+    },
+    "c0fd4a37590183cab0a8813188e2af5a": {
+      "page_id": "c0fd4a37590183cab0a8813188e2af5a",
+      "title": "Java Memory Model",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/Java-Memory-Model-c0fd4a37590183cab0a8813188e2af5a",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Java Memory Model-c0fd4a37.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "9e0d4a37590183d3afd0017e8d9abb7f",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:30:48.027001+00:00"
+    },
+    "b8dd4a375901829fa32681caaaf8fa31": {
+      "page_id": "b8dd4a375901829fa32681caaaf8fa31",
+      "title": "Какие базы данных бывают и когда какие следует использовать",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/b8dd4a375901829fa32681caaaf8fa31",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Какие базы данных бывают и когда какие следует использовать.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "ad6d4a375901833999c9017cab4218f9",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:30:57.699952+00:00"
+    },
+    "7abd4a3759018235a89181f28907fa10": {
+      "page_id": "7abd4a3759018235a89181f28907fa10",
+      "title": "Разделение баз данных на запись и чтение",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/7abd4a3759018235a89181f28907fa10",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Разделение баз данных на запись и чтение.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "ad6d4a375901833999c9017cab4218f9",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:31:32.534569+00:00"
+    },
+    "b57d4a37590182878eb881fbe0116f84": {
+      "page_id": "b57d4a37590182878eb881fbe0116f84",
+      "title": "Как работает память в БД",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/b57d4a37590182878eb881fbe0116f84",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Как работает память в БД.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "ad6d4a375901833999c9017cab4218f9",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:31:38.901353+00:00"
+    },
+    "787d4a375901821ea53301d8af7e6ffb": {
+      "page_id": "787d4a375901821ea53301d8af7e6ffb",
+      "title": "HighLoad and HighAvailability",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/HighLoad-and-HighAvailability-787d4a375901821ea53301d8af7e6ffb",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/HighLoad and HighAvailability.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "53fd4a37590183bebeb401df9fbb271f",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:31:44.093697+00:00"
+    },
+    "47ed4a375901824f86a481b1780474b0": {
+      "page_id": "47ed4a375901824f86a481b1780474b0",
+      "title": "CI/CD",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/CI-CD-47ed4a375901824f86a481b1780474b0",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/CI CD.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "53fd4a37590183bebeb401df9fbb271f",
+      "depth": 3,
+      "toggles_expanded": 2,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:32:01.510435+00:00"
+    },
+    "c2dd4a37590183f6a3d681a34052434c": {
+      "page_id": "c2dd4a37590183f6a3d681a34052434c",
+      "title": "Основные паттерны",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/c2dd4a37590183f6a3d681a34052434c",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Основные паттерны.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "a17d4a375901838ebcdf813ccfc9eb46",
+      "depth": 3,
+      "toggles_expanded": 11,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:32:12.106160+00:00"
+    },
+    "a9dd4a37590182fd972c01db4ee9ac53": {
+      "page_id": "a9dd4a37590182fd972c01db4ee9ac53",
+      "title": "Как приступать к решению подобных задач на интервью | План действий",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/a9dd4a37590182fd972c01db4ee9ac53",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Как приступать к решению подобных задач на интервью План действий.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "a17d4a375901838ebcdf813ccfc9eb46",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:32:18.351333+00:00"
+    },
+    "fcbd4a37590183d4baee01266a3cbf60": {
+      "page_id": "fcbd4a37590183d4baee01266a3cbf60",
+      "title": "Ред флаги, на которые сразу нужно обращать внимания",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/fcbd4a37590183d4baee01266a3cbf60",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Ред флаги, на которые сразу нужно обращать внимания.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "a17d4a375901838ebcdf813ccfc9eb46",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:32:27.396704+00:00"
+    },
+    "5bed4a375901837a9c0c81be50683beb": {
+      "page_id": "5bed4a375901837a9c0c81be50683beb",
+      "title": "Влад (Senior)",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/Senior-5bed4a375901837a9c0c81be50683beb",
+      "local_path": "Этап 3. Для менти. Трудоустройство/Влад (Senior).md",
+      "root_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "parent_id": "e7fd4a37590183dcae8701128e025cf6",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:32:43.867076+00:00"
+    },
+    "26dd4a37590182028b4301403dc2e891": {
+      "page_id": "26dd4a37590182028b4301403dc2e891",
+      "title": "Как правильно настроить уровни изоляции",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/26dd4a37590182028b4301403dc2e891",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Как правильно настроить уровни изоляции.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "843d4a37590182b1bf53815997d8d730",
+      "depth": 4,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:33:16.263667+00:00"
+    },
+    "3dbd4a37590183c9ae6a0179408939d2": {
+      "page_id": "3dbd4a37590183c9ae6a0179408939d2",
+      "title": "Как увеличить конверсию откликов у резюме",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/3dbd4a37590183c9ae6a0179408939d2",
+      "local_path": "Этап 3. Для менти. Трудоустройство/Как увеличить конверсию откликов у резюме.md",
+      "root_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "parent_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "depth": 1,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:35:40.007798+00:00"
+    },
+    "43ed4a375901809bb9b1eab9518f55e1": {
+      "page_id": "43ed4a375901809bb9b1eab9518f55e1",
+      "title": "Как записать собес незаметно",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/43ed4a375901809bb9b1eab9518f55e1",
+      "local_path": "Этап 3. Для менти. Трудоустройство/Как записать собес незаметно.md",
+      "root_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "parent_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "depth": 1,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:35:45.405786+00:00"
+    },
+    "32bd4a3759018307ac8501e350aea628": {
+      "page_id": "32bd4a3759018307ac8501e350aea628",
+      "title": "Java Core",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/Java-Core-32bd4a3759018307ac8501e350aea628",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Java Core.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "50ed4a37590182bda66681bb97245746",
+      "depth": 2,
+      "toggles_expanded": 0,
+      "child_urls": [
+        "https://wonderful-icebreaker-fc6.notion.site/Java-Collections-42dd4a375901827586b501f894d9705b",
+        "https://wonderful-icebreaker-fc6.notion.site/Stream-API-3d2d4a37590183008d3e019669dff1f1",
+        "https://wonderful-icebreaker-fc6.notion.site/Garbage-Collector-d54d4a375901834589a981c8538b9b2f"
+      ],
+      "exported_at": "2026-12-26T18:35:58.425186+00:00"
+    },
+    "99ad4a375901838ca2c081b515416c78": {
+      "page_id": "99ad4a375901838ca2c081b515416c78",
+      "title": "Кафка",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/99ad4a375901838ca2c081b515416c78",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Кафка.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "50ed4a37590182bda66681bb97245746",
+      "depth": 2,
+      "toggles_expanded": 19,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:36:11.464457+00:00"
+    },
+    "d3dd4a375901823f8c69014c2048328f": {
+      "page_id": "d3dd4a375901823f8c69014c2048328f",
+      "title": "Основные термины и компоненты",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/d3dd4a375901823f8c69014c2048328f",
+      "local_path": "Этап 2. Для менти. После промежуточного мока/Основные термины и компоненты.md",
+      "root_id": "935d4a37590183ebb8e7011abd9631fb",
+      "parent_id": "dbfd4a375901834e8dff81a359c7e8f9",
+      "depth": 2,
+      "toggles_expanded": 13,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:37:06.113604+00:00"
+    },
+    "832d4a37590182dda12081fd968b99b5": {
+      "page_id": "832d4a37590182dda12081fd968b99b5",
+      "title": "Хранение данных",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/832d4a37590182dda12081fd968b99b5",
+      "local_path": "Этап 2. Для менти. После промежуточного мока/Хранение данных.md",
+      "root_id": "935d4a37590183ebb8e7011abd9631fb",
+      "parent_id": "dbfd4a375901834e8dff81a359c7e8f9",
+      "depth": 2,
+      "toggles_expanded": 15,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:37:28.717475+00:00"
+    },
+    "7ebd4a37590182018672019583c6e49c": {
+      "page_id": "7ebd4a37590182018672019583c6e49c",
+      "title": "Распределенное хранение данных",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/7ebd4a37590182018672019583c6e49c",
+      "local_path": "Этап 2. Для менти. После промежуточного мока/Распределенное хранение данных.md",
+      "root_id": "935d4a37590183ebb8e7011abd9631fb",
+      "parent_id": "dbfd4a375901834e8dff81a359c7e8f9",
+      "depth": 2,
+      "toggles_expanded": 4,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:37:58.783265+00:00"
+    },
+    "84ad4a37590182409c3d01c50ce1b29b": {
+      "page_id": "84ad4a37590182409c3d01c50ce1b29b",
+      "title": "Паттерны и приемы проектирования",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/84ad4a37590182409c3d01c50ce1b29b",
+      "local_path": "Этап 2. Для менти. После промежуточного мока/Паттерны и приемы проектирования.md",
+      "root_id": "935d4a37590183ebb8e7011abd9631fb",
+      "parent_id": "dbfd4a375901834e8dff81a359c7e8f9",
+      "depth": 2,
+      "toggles_expanded": 18,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:38:27.219911+00:00"
+    },
+    "ed1d4a37590183818654811d3c6ecbd0": {
+      "page_id": "ed1d4a37590183818654811d3c6ecbd0",
+      "title": "Как подтверждать опыт",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/ed1d4a37590183818654811d3c6ecbd0",
+      "local_path": "Этап 3. Для менти. Трудоустройство/Как подтверждать опыт.md",
+      "root_id": "b4cd4a375901837eb30c01ffe6c5afe2",
+      "parent_id": "418d4a375901805084b2cf6101d6771f",
+      "depth": 2,
+      "toggles_expanded": 4,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:38:37.564662+00:00"
+    },
+    "42dd4a375901827586b501f894d9705b": {
+      "page_id": "42dd4a375901827586b501f894d9705b",
+      "title": "Java Collections",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/Java-Collections-42dd4a375901827586b501f894d9705b",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Java Collections.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "32bd4a3759018307ac8501e350aea628",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:38:51.392393+00:00"
+    },
+    "3d2d4a37590183008d3e019669dff1f1": {
+      "page_id": "3d2d4a37590183008d3e019669dff1f1",
+      "title": "Stream API",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/Stream-API-3d2d4a37590183008d3e019669dff1f1",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Stream API.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "32bd4a3759018307ac8501e350aea628",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:39:07.386974+00:00"
+    },
+    "d45d4a37590183faa30e812dff724c42": {
+      "page_id": "d45d4a37590183faa30e812dff724c42",
+      "title": "Что такое процесс и поток? Как выполняется программа на нашем компьютере?",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/d45d4a37590183faa30e812dff724c42",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Что такое процесс и поток Как выполняется программа на нашем компьютере.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "86fd4a37590182dcbe0c0113e3e254eb",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:39:14.694266+00:00"
+    },
+    "3d5d4a37590183a285ea01a737217643": {
+      "page_id": "3d5d4a37590183a285ea01a737217643",
+      "title": "Atomic типы - Атомарные классы",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/Atomic-3d5d4a37590183a285ea01a737217643",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Atomic типы - Атомарные классы.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "86fd4a37590182dcbe0c0113e3e254eb",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:39:22.391165+00:00"
+    },
+    "171d4a3759018233bb0401f1a3ce5e2a": {
+      "page_id": "171d4a3759018233bb0401f1a3ce5e2a",
+      "title": "ExecutorService",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/ExecutorService-171d4a3759018233bb0401f1a3ce5e2a",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/ExecutorService.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "86fd4a37590182dcbe0c0113e3e254eb",
+      "depth": 3,
+      "toggles_expanded": 13,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:39:42.488543+00:00"
+    },
+    "843d4a37590182b1bf53815997d8d730": {
+      "page_id": "843d4a37590182b1bf53815997d8d730",
+      "title": "Транзакции",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/843d4a37590182b1bf53815997d8d730",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Транзакции.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "ad6d4a375901833999c9017cab4218f9",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [
+        "https://wonderful-icebreaker-fc6.notion.site/26dd4a37590182028b4301403dc2e891"
+      ],
+      "exported_at": "2026-12-26T18:39:56.416365+00:00"
+    },
+    "632d4a375901826cbb4501931406605d": {
+      "page_id": "632d4a375901826cbb4501931406605d",
+      "title": "Индексы",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/632d4a375901826cbb4501931406605d",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Индексы.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "ad6d4a375901833999c9017cab4218f9",
+      "depth": 3,
+      "toggles_expanded": 4,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:40:07.872258+00:00"
+    },
+    "3d0d4a3759018244994081829643be2c": {
+      "page_id": "3d0d4a3759018244994081829643be2c",
+      "title": "Управление распределенными транзакциями в микросервисной архитектуре",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/3d0d4a3759018244994081829643be2c",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Управление распределенными транзакциями в микросервисной архитектуре.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "53fd4a37590183bebeb401df9fbb271f",
+      "depth": 3,
+      "toggles_expanded": 0,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:40:22.000175+00:00"
+    },
+    "858d4a375901830599c801100b3379cd": {
+      "page_id": "858d4a375901830599c801100b3379cd",
+      "title": "Примеры задач",
+      "url": "https://wonderful-icebreaker-fc6.notion.site/858d4a375901830599c801100b3379cd",
+      "local_path": "Этап 1. Для менти. До промежуточного мока/Примеры задач.md",
+      "root_id": "96bd4a3759018212a333018c044ff4b6",
+      "parent_id": "a17d4a375901838ebcdf813ccfc9eb46",
+      "depth": 3,
+      "toggles_expanded": 5,
+      "child_urls": [],
+      "exported_at": "2026-12-26T18:40:31.309682+00:00"
+    }
+  },
+  "failed": {}
+}

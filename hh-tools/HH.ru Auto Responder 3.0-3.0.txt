@@ -1,0 +1,1203 @@
+// ==UserScript==
+// @name         HH.ru Auto Responder 3.0
+// @namespace    http://tampermonkey.net/
+// @version      3.0
+// @description  Отклик другим резюме, обход всех страниц поиска, пропуск тестов
+// @author       Ты
+// @match        https://*.hh.ru/search/vacancy*
+// @match        https://*.hh.ru/vacancy/*
+// @match        https://hh.ru/search/vacancy*
+// @match        https://hh.ru/vacancy/*
+// @match        https://*.hh.ru/applicant/vacancy_response*
+// @match        https://hh.ru/applicant/vacancy_response*
+// @match        https://*.hh.ru/questionnaire*
+// @match        https://hh.ru/questionnaire*
+// @match        https://*.hh.ru/test/*
+// @match        https://hh.ru/test/*
+// @match        https://*.hh.ru/account/captcha*
+// @match        https://hh.ru/account/captcha*
+// @grant        none
+// @run-at       document-idle
+// ==/UserScript==
+
+(function () {
+'use strict';
+
+const CONFIG = {
+    MIN_DELAY: 3000,
+    MAX_DELAY: 8000,
+    UI_TIMEOUT: 10000,
+    COVER_LETTER: `Добрый день!
+Меня заинтересовала ваша вакансия. Мой опыт работы N лет M мес, ключевые навыки указаны в резюме и соответствуют требованиям вакансии.
+Буду рад обсудить, как мой опыт будет полезен для работы в вашей команде.
+С уважением, Имя Фамилия
++78001231212
+tg: @никТГ`,
+
+MAX_RESPONSES: 200,
+RESPOND_BUTTON_TEXTS: ['Откликнуться', 'Apply'],
+ALREADY_APPLIED_TEXTS: ['Вы откликнулись', 'You applied', 'Applied'],
+OTHER_RESUME_TEXTS: ['Отклик другим резюме', 'Откликнуться другим резюме', 'Apply with another resume', 'Apply with another CV'],
+SUBMIT_TEXTS: ['Откликнуться повторно', 'Откликнуться', 'Apply again', 'Apply', 'Send application'],
+CLOSE_BUTTON_TEXTS: ['Закрыть', 'Close', 'Отмена', 'Cancel'],
+COVER_LETTER_TEXTS: ['сопроводительное', 'cover letter', 'Add a CV', 'Add cover'],
+CONFIRM_APPLY_TEXTS: ['Still apply', 'Всё равно откликнуться', 'Все равно откликнуться']
+};
+
+// Отдельный ключ: незавершённый запуск старой версии не возобновляется сам.
+const STORAGE_KEY = 'hh_bot_state_v26_confirm_after_click';
+const ACTION_SELECTOR = 'button, a, [role="button"], span';
+const DIALOG_SELECTOR = '[role="dialog"], [aria-modal="true"], [data-qa="modal"], [class*="magritte-modal-content"]';
+const SUBMIT_SELECTOR = '[data-qa="vacancy-response-submit-popup"], ' +
+    '[data-qa="vacancy-response-letter-submit"], [data-qa="vacancy-response-submit"]';
+const LETTER_SELECTOR = 'textarea[name="coverLetter"], textarea[name="letter"], ' +
+    'textarea[data-qa="vacancy-response-popup-form-letter-input"], ' +
+    'textarea[data-qa="cover-letter-input"], textarea[placeholder*="сопроводительное"], ' +
+    'textarea[placeholder*="cover letter"]';
+let state = {
+    running: false, responseCount: 0, skippedCount: 0,
+    processedIds: [], processedKeys: [], visitedSearchUrls: [], searchUrl: null, pending: null, lastResult: ''
+};
+let loopActive = false;
+let navigating = false;
+let statusMessage = '';
+
+function loadState() {
+    try {
+        const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+            Object.assign(state, saved);
+        }
+        if (!Array.isArray(state.processedIds)) {
+            state.processedIds = [];
+        }
+        if (!Array.isArray(state.processedKeys)) {
+            state.processedKeys = [];
+        }
+        if (!Array.isArray(state.visitedSearchUrls)) {
+            state.visitedSearchUrls = [];
+        }
+    } catch (error) { console.warn('[HH Bot] Состояние не загружено:', error); }
+}
+function saveState() {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    updatePanel();
+}
+function log(message) { console.log('[HH Bot] ' + message); }
+function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+function canAct() { return state.running && !navigating; }
+function normalize(text) { return String(text || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+function label(el) {
+    if (el === null || el === undefined) {
+        return '';
+    }
+    if (typeof el === 'string' || typeof el === 'number') {
+        return normalize(el);
+    }
+    // Document не является Element: у него нет getAttribute, текст читаем из body.
+    if (el.nodeType === 9) {
+        return normalize(el.body && (el.body.innerText || el.body.textContent));
+    }
+    const ariaLabel = typeof el.getAttribute === 'function' ? el.getAttribute('aria-label') : '';
+    return normalize(el.innerText || el.textContent || el.value || ariaLabel);
+}
+function matchesText(el, texts) {
+    // Информационная иконка/пунктуация рядом с подписью не меняет смысл кнопки.
+    const text = label(el).replace(/^[\s\p{P}\p{S}]+|[\s\p{P}\p{S}]+$/gu, '');
+    return texts.some(value => text === normalize(value));
+}
+function visible(el) {
+    if (!el || !el.isConnected || el.closest('[hidden], #hh-bot-panel')) {
+        return false;
+    }
+    // aria-hidden управляет доступностью, а не фактической видимостью кнопки.
+    const style = getComputedStyle(el);
+    return style.display !== 'none' && style.visibility !== 'hidden' &&
+        style.visibility !== 'collapse' && el.getClientRects().length > 0;
+}
+function enabled(el) {
+    return !!el && !el.disabled && !el.matches(':disabled') &&
+        el.getAttribute('aria-disabled') !== 'true';
+}
+function actions(root = document) {
+    const found = new Set();
+    for (const el of root.querySelectorAll(ACTION_SELECTOR)) {
+        // Убираем дубли: button > span — одна кнопка, а не два отклика.
+        const action = el.closest('button, a, [role="button"]') || el;
+        if ((root === document || root.contains(action)) && visible(action)) {
+            found.add(action);
+        }
+    }
+    return [...found];
+}
+function findByText(texts, root = document, allowDisabled = false) {
+    return actions(root).find(el => matchesText(el, texts) && (allowDisabled || enabled(el))) || null;
+}
+function firstVisible(selector, root = document) {
+    return [...root.querySelectorAll(selector)].find(visible) || null;
+}
+function submitControls(root, allowDisabled = false) {
+    const interactive = 'button, a, [role="button"], input[type="submit"], input[type="button"]';
+    const found = new Set();
+    const add = element => {
+        const control = element.closest(interactive);
+        if (control && root.contains(control) && visible(control) &&
+            !matchesText(control, CONFIG.OTHER_RESUME_TEXTS) && (allowDisabled || enabled(control))) {
+            found.add(control);
+        }
+    };
+    // Сначала точная подпись: data-qa может находиться на обёртке, а не на кнопке.
+    for (const control of root.querySelectorAll(interactive)) {
+        if (matchesText(control, CONFIG.SUBMIT_TEXTS)) {
+            add(control);
+        }
+    }
+    for (const candidate of root.querySelectorAll(SUBMIT_SELECTOR)) {
+        if (candidate.matches(interactive)) {
+            add(candidate);
+        } else {
+            for (const control of candidate.querySelectorAll(interactive)) {
+                if (matchesText(control, CONFIG.SUBMIT_TEXTS)) {
+                    add(control);
+                }
+            }
+        }
+    }
+    return [...found];
+}
+function getModal() {
+    const candidates = new Set([...document.querySelectorAll(DIALOG_SELECTOR)].filter(visible));
+    // Запасной путь для вёрстки без role=dialog: объединяем заголовок и нижние кнопки.
+    for (const heading of document.querySelectorAll('h1, h2, h3, [role="heading"]')) {
+        if (!visible(heading) || !/^(?:отклик на вакансию|apply for (?:a |the )?(?:job|vacancy))$/i.test(label(heading))) {
+            continue;
+        }
+        for (let root = heading.parentElement, i = 0; root && i < 12; root = root.parentElement, i++) {
+            if (root === document.body || root === document.documentElement) {
+                break;
+            }
+            if (visible(root) && submitControls(root, true).length) {
+                candidates.add(root);
+                break;
+            }
+        }
+    }
+    let best = null;
+    let bestScore = -1;
+    for (const root of candidates) {
+        const text = label(root);
+        const score = (submitControls(root, true).length ? 100 : 0) +
+            (/отклик на вакансию|apply for/i.test(text) ? 20 : 0) +
+            (firstVisible(LETTER_SELECTOR, root) ? 10 : 0) +
+            (/сопроводительное|cover letter/i.test(text) ? 10 : 0);
+        if (score > bestScore || (score === bestScore && (!best || root.contains(best) || !best.contains(root)))) {
+            best = root;
+            bestScore = score;
+        }
+    }
+    return best;
+}
+function responseRoot() {
+    const modal = getModal();
+    if (modal) {
+        return modal;
+    }
+    // Кнопка «Отклик другим резюме» с тем же data-qa на странице — ещё не форма.
+    for (const form of document.querySelectorAll('form')) {
+        if (visible(form) && (firstVisible(LETTER_SELECTOR, form) ||
+            firstVisible('input[type="radio"]', form)) && firstVisible(SUBMIT_SELECTOR, form)) {
+            return form;
+        }
+    }
+    return document;
+}
+function hasResponseForm() {
+    const root = responseRoot();
+    if (root === document) {
+        return false;
+    }
+    return !!findSubmit(true) || !!firstVisible(LETTER_SELECTOR, root);
+}
+async function waitFor(check, timeout = CONFIG.UI_TIMEOUT) {
+    const started = Date.now();
+    while (canAct() && Date.now() - started < timeout) {
+        const result = check();
+        if (result) {
+            return result;
+        }
+        await sleep(200);
+    }
+    return canAct() ? check() : null;
+}
+function click(el) {
+    if (!canAct() || !visible(el) || !enabled(el)) {
+        return false;
+    }
+    // Отклик и переход на вакансию должны остаться в этой вкладке.
+    if (el.tagName === 'A') {
+        el.setAttribute('target', '_self');
+    }
+    el.click();
+    return true;
+}
+function isOnSearchPage() { return location.pathname.startsWith('/search/vacancy'); }
+function isOnVacancyPage() { return /^\/vacancy\/\d+/.test(location.pathname); }
+function isOnTestPage() {
+    return /\/(?:applicant\/vacancy_response|questionnaire|test)(?:[/?_]|$)/.test(location.pathname);
+}
+function isCaptchaPage() {
+    return location.pathname.includes('/account/captcha') ||
+        !!firstVisible('img[src*="/captcha/picture"], img[alt*="captcha"], img[alt*="капча"], ' +
+            'input[name="captcha"], input[id*="captcha"]');
+}
+function hasTestModal() {
+    const modal = getModal();
+    if (!modal) {
+        return false;
+    }
+    return !!findByText(['Пройти тест', 'Начать тест', 'Пройти тестирование',
+        'Ответить на вопросы', 'Take a test', 'Start test'], modal, true) ||
+        /(?:для отклика|чтобы откликнуться).{0,100}(?:пройти тест|ответить на вопросы)/i.test(label(modal));
+}
+function isExternalRedirectModal() {
+    const modal = getModal();
+    return !!modal && ['перейти на сайт', 'внешний сайт', 'другой сайт', 'покинуть hh',
+        'вы будете перенаправлены', 'откроется в новом окне', 'external site',
+        'go to site', 'leave hh', 'you will be redirected'].some(text => label(modal).includes(text));
+}
+function closeModal() {
+    const modal = getModal();
+    if (!modal) {
+        return true;
+    }
+    const close = firstVisible('[data-qa="modal-close"], [data-qa="bloko-modal-close"], ' +
+        'button[aria-label="Закрыть"], button[aria-label="Close"]', modal) ||
+        findByText(CONFIG.CLOSE_BUTTON_TEXTS, modal);
+    if (close) {
+        return click(close);
+    }
+    return false;
+}
+
+// --- Идентификация карточек (поддержка новой и старой выдачи HH) ---
+function findVacancyCard(el) {
+    const known = el.closest('article[data-qa="vacancy-serp__vacancy"], ' +
+        '[data-qa="vacancy-serp__vacancy"], [data-qa="vacancy-serp__vacancy_standard"], article');
+    if (known) {
+        return known;
+    }
+    for (let current = el, i = 0; current && i < 15; current = current.parentElement, i++) {
+        if (current === document.body || current === document.documentElement) {
+            break;
+        }
+        if (/^\d+$/.test(current.id)) {
+            return current;
+        }
+        const ids = new Set([...current.querySelectorAll('a[href*="/vacancy/"]')].map(link =>
+            (link.href.match(/\/vacancy\/(\d+)/) || [])[1]).filter(Boolean));
+        if (ids.size > 1) {
+            break; // Дошли до всей выдачи, а не до одной карточки.
+        }
+        if (ids.size === 1 && (hasAppliedText(current) ||
+            findByText(CONFIG.RESPOND_BUTTON_TEXTS, current))) {
+            return current;
+        }
+    }
+    return null;
+}
+function getVacancyId(card) {
+    if (!card) {
+        return null;
+    }
+    if (/^\d+$/.test(card.id)) {
+        return card.id;
+    }
+    const link = card.querySelector('a[href*="/vacancy/"]');
+    const match = link && link.href.match(/\/vacancy\/(\d+)/);
+    return (match && match[1]) || card.getAttribute('data-vacancy-id') ||
+        card.getAttribute('data-vacancyId') || null;
+}
+function getVacancyKey(card) {
+    if (!card) {
+        return null;
+    }
+    const title = card.querySelector('[data-qa="serp-item__title"], [data-qa="vacancy-serp__vacancy-title"]') ||
+        [...card.querySelectorAll('a[href*="/vacancy/"]')].find(el =>
+            label(el).length > 2 && !matchesText(el, CONFIG.ALREADY_APPLIED_TEXTS));
+    const company = card.querySelector('[data-qa="vacancy-serp__vacancy-employer"], ' +
+        '[data-qa="vacancy-serp__vacancy-employer-text"], [data-qa*="employer"], [class*="employer"]');
+    return title ? normalize(company && company.textContent) + '::' + label(title) : null;
+}
+function wasProcessed(id, key) {
+    // При наличии ID одинаковые названия вакансий не склеиваются.
+    return id ? state.processedIds.includes(id) : !!key && state.processedKeys.includes(key);
+}
+function hasAppliedText(root) {
+    const text = label(root);
+    return CONFIG.ALREADY_APPLIED_TEXTS.some(value => text.includes(normalize(value)));
+}
+function vacancyCards() {
+    const cards = new Set();
+    for (const element of document.querySelectorAll(
+        '[data-qa="vacancy-serp__vacancy"], [data-qa="vacancy-serp__vacancy_standard"], ' +
+        'article, a[href*="/vacancy/"]')) {
+        const card = findVacancyCard(element);
+        if (card && visible(card)) {
+            cards.add(card);
+        }
+    }
+    return [...cards];
+}
+function findNextTarget() {
+    // Сначала карточка и её статус: «Вы откликнулись» бывает обычным div или текстом.
+    for (const card of vacancyCards()) {
+        const id = getVacancyId(card);
+        const key = getVacancyKey(card);
+        if ((!id && !key) || wasProcessed(id, key)) {
+            continue;
+        }
+        const repeat = hasAppliedText(card);
+        const button = repeat ? findByText(CONFIG.ALREADY_APPLIED_TEXTS, card, true) :
+            findByText(CONFIG.RESPOND_BUTTON_TEXTS, card);
+        if (repeat || button) {
+            return { button, card, id, key, repeat };
+        }
+    }
+    return null;
+}
+function pendingCard() {
+    if (!state.pending || !isOnSearchPage()) {
+        return null;
+    }
+    for (const link of document.querySelectorAll('a[href*="/vacancy/"]')) {
+        const card = findVacancyCard(link);
+        if (!card) {
+            continue;
+        }
+        if (state.pending.id ? getVacancyId(card) === state.pending.id :
+            getVacancyKey(card) === state.pending.key) {
+            return card;
+        }
+    }
+    return null;
+}
+function newApplicationVisible() {
+    const pending = state.pending;
+    if (!pending || pending.repeat) {
+        return false;
+    }
+    // Обычная кнопка в выдаче иногда отправляет отклик сразу, без отдельной формы.
+    const directAttempt = isOnSearchPage() && pending.entryClicked === true;
+    const formAttempt = pending.stage === 'submitting' && pending.submitAttempted === true;
+    if (!directAttempt && !formAttempt) {
+        return false;
+    }
+    const root = isOnSearchPage() ? pendingCard() : vacancyActionRoot();
+    return !!root && hasAppliedText(root);
+}
+function successNoticeVisible() {
+    const pattern = /(?:резюме (?:успешно )?доставлено|отклик (?:успешно )?отправлен|вы успешно откликнулись|application (?:has been )?(?:sent|submitted)|resume (?:has been )?delivered)/i;
+    // Сообщения HH ищем в заголовках/уведомлениях и форме, исключая собственную панель.
+    const roots = [...document.querySelectorAll(
+        'h1, h2, h3, h4, [role="status"], [role="alert"], [data-qa*="success"]')].filter(visible);
+    const modal = getModal();
+    if (modal) {
+        roots.push(modal);
+    }
+    return roots.some(root => pattern.test(label(root)));
+}
+function newSuccessNoticeVisible() {
+    const pending = state.pending;
+    // Доставка до собственного нажатия не является новым откликом.
+    return !!pending && pending.stage === 'submitting' && pending.submitAttempted === true &&
+        pending.noticeBeforeSubmit === false && successNoticeVisible();
+}
+function finishPending(sent, reason) {
+    const pending = state.pending;
+    if (!pending) {
+        return;
+    }
+    if (!wasProcessed(pending.id, pending.key)) {
+        if (pending.id) {
+            state.processedIds.push(pending.id);
+        }
+        if (pending.key) {
+            state.processedKeys.push(pending.key);
+        }
+        if (sent) {
+            state.responseCount++;
+        }
+        else {
+            state.skippedCount++;
+        }
+    }
+    const card = pendingCard();
+    if (card) {
+        card.dataset.hhBotProcessed = sent ? 'sent' : 'skipped';
+        card.style.opacity = '0.5';
+        card.style.outline = sent ? '2px dashed #198754' : '2px dashed #dc3545';
+    }
+    log((sent ? '✓ Отправлено' : 'Пропуск') + ': ' + reason + '; ID=' + (pending.id || pending.key));
+    state.lastResult = (sent ? 'Отправлено: ' : 'Пропуск: ') + reason;
+    state.pending = null;
+    saveState();
+}
+function returnToSearch() {
+    if (!canAct() || isOnSearchPage()) {
+        return;
+    }
+    if (!state.searchUrl) {
+        throw new Error('Не сохранена ссылка на поиск');
+    }
+    statusMessage = 'Возвращаюсь к выдаче вакансий';
+    updatePanel();
+    navigating = true;
+    location.replace(state.searchUrl);
+}
+async function skipPending(reason) {
+    if (!canAct()) {
+        return;
+    }
+    finishPending(false, reason);
+    if (isOnSearchPage()) {
+        closeModal();
+        await sleep(400);
+        if (getModal()) {
+            throw new Error('Не удалось закрыть окно: закрой его вручную и запусти снова');
+        }
+    } else {
+        returnToSearch();
+    }
+}
+function vacancyUrl(target) {
+    if (target.id) {
+        return location.origin + '/vacancy/' + target.id;
+    }
+    const link = target.card && target.card.querySelector('a[href*="/vacancy/"]');
+    if (!link) {
+        return null;
+    }
+    const url = new URL(link.href, location.href);
+    // Не уходим на другой домен: состояние хранится в текущей вкладке и на текущем хосте.
+    if (!/(^|\.)hh\.ru$/.test(url.hostname)) {
+        return null;
+    }
+    return location.origin + url.pathname + url.search;
+}
+async function openTarget(target) {
+    state.searchUrl = location.href; // Возвращаемся именно на текущую страницу выдачи.
+    state.pending = {
+        id: target.id, key: target.key, repeat: target.repeat, stage: 'opening',
+        url: vacancyUrl(target), initialNotice: successNoticeVisible(),
+        entryClicked: false, submitAttempted: false, noticeBeforeSubmit: false
+    };
+    statusMessage = 'Открываю вакансию ' + (target.id || '');
+    saveState();
+    if (target.repeat) {
+        // Не зависим от обработчика «Вы откликнулись»: он может быть текстом или открывать новую вкладку.
+        if (!state.pending.url) {
+            return skipPending('Не найдена ссылка на вакансию');
+        }
+        navigating = true;
+        location.assign(state.pending.url);
+        return;
+    }
+    target.button.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    await sleep(400);
+    if (!canAct()) {
+        return;
+    }
+    state.pending.entryClicked = true;
+    saveState();
+    if (!click(target.button)) {
+        state.pending.entryClicked = false;
+        return skipPending('Кнопка отклика недоступна');
+    }
+    await waitFor(() => !isOnSearchPage() || getModal() || newApplicationVisible() || isCaptchaPage());
+}
+function findLetterField(root = responseRoot(), allowGeneric = false) {
+    const known = firstVisible(LETTER_SELECTOR, root);
+    if (known) {
+        return known;
+    }
+    const fields = [...root.querySelectorAll('textarea')].filter(visible);
+    // После «Добавить сопроводительное» единственное новое textarea — поле письма.
+    return root !== document && fields.length === 1 && (allowGeneric ||
+        /сопроводительное|cover letter/i.test(label(root))) ? fields[0] : null;
+}
+async function fillCoverLetter() {
+    let field = findLetterField();
+    if (!field) {
+        const root = responseRoot();
+        const attach = actions(root).find(el => label(el).length < 80 && enabled(el) &&
+            CONFIG.COVER_LETTER_TEXTS.some(text => label(el).includes(normalize(text)))) ||
+            firstVisible('[data-qa="add-cover-letter"]', root);
+        if (!attach) {
+            return 'not_offered';
+        }
+        statusMessage = 'Добавляю сопроводительное';
+        updatePanel();
+        if (!click(attach)) {
+            return 'failed';
+        }
+        // После клика React может полностью заменить содержимое окна.
+        field = await waitFor(() => findLetterField(responseRoot(), true), 5000);
+    }
+    if (!canAct() || !field || !CONFIG.COVER_LETTER || field.readOnly || !enabled(field)) {
+        return 'failed';
+    }
+    const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+    setter.call(field, CONFIG.COVER_LETTER);
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    field.dispatchEvent(new Event('change', { bubbles: true }));
+    statusMessage = 'Сопроводительное заполнено';
+    updatePanel();
+    return 'filled';
+}
+function selectAvailableResume() {
+    const root = responseRoot();
+    const radios = [...root.querySelectorAll('input[type="radio"]')].filter(el =>
+        enabled(el) && (visible(el) || (el.closest('label') && visible(el.closest('label')))));
+    // HH обычно уже выбирает первое резюме, с которым ещё можно откликнуться.
+    if (!radios.length || radios.some(el => el.checked)) {
+        return;
+    }
+    const radio = radios[0];
+    const control = visible(radio) ? radio : radio.closest('label');
+    click(control);
+}
+function findSubmit(allowDisabled = false) {
+    const root = responseRoot();
+    if (root === document) {
+        return null;
+    }
+    return submitControls(root, allowDisabled)[0] || null;
+}
+function hasFormError(root = responseRoot()) {
+    const errorPattern = /(?:не удалось (?:отправить|откликнуться)|ошибка отправки|лимит откликов|слишком много откликов)/i;
+    if (firstVisible('[aria-invalid="true"], [data-qa="field-error"], ' +
+        '[data-qa="vacancy-response-error"], [data-qa="vacancy-response-popup-error"]', root)) {
+        return true;
+    }
+    if (root !== document) {
+        return errorPattern.test(label(root));
+    }
+    // После закрытия окна проверяем сообщения HH, а не текст собственной панели и описания вакансий.
+    return [...root.querySelectorAll('[role="alert"], [data-qa*="response-error"]')].some(el =>
+        visible(el) && errorPattern.test(label(el)));
+}
+function vacancyActionRoot() {
+    const heading = firstVisible('h1');
+    if (!heading) {
+        return document;
+    }
+    for (let root = heading.parentElement, i = 0; root && i < 12; root = root.parentElement, i++) {
+        if (root === document.body || root === document.documentElement) {
+            break;
+        }
+        const controls = findByText([...CONFIG.OTHER_RESUME_TEXTS, ...CONFIG.RESPOND_BUTTON_TEXTS,
+            'Чат', 'Chat', 'Связаться', 'Contact'], root, true);
+        if (controls && (hasAppliedText(root) || findByText(CONFIG.RESPOND_BUTTON_TEXTS, root, true) ||
+            findByText(CONFIG.OTHER_RESUME_TEXTS, root, true))) {
+            return root;
+        }
+    }
+    return document;
+}
+async function processPending() {
+    if (!state.pending || !canAct()) {
+        return;
+    }
+    // Подтверждённая доставка важнее предложенного после отправки теста/анкеты.
+    if (newApplicationVisible() || newSuccessNoticeVisible()) {
+        finishPending(true, 'HH подтвердил доставку резюме');
+        returnToSearch();
+        return;
+    }
+    if (isOnTestPage() || hasTestModal()) {
+        return skipPending('Тест или анкета');
+    }
+    if (isCaptchaPage()) {
+        return;
+    }
+    if (isExternalRedirectModal()) {
+        return skipPending('Отклик на внешнем сайте');
+    }
+    if (state.pending.stage === 'submitting') {
+        // После перезагрузки не нажимаем отправку второй раз, если результат неизвестен.
+        await skipPending('Результат отправки после перехода не подтверждён');
+        return;
+    }
+
+    if (isOnVacancyPage() && !hasResponseForm()) {
+        statusMessage = state.pending.repeat ? 'Ищу «Отклик другим резюме»' : 'Открываю форму отклика';
+        updatePanel();
+        const currentId = (location.pathname.match(/\/vacancy\/(\d+)/) || [])[1];
+        if (state.pending.id && currentId !== state.pending.id) {
+            return skipPending('Открылась другая вакансия');
+        }
+        const texts = state.pending.repeat ? CONFIG.OTHER_RESUME_TEXTS : CONFIG.RESPOND_BUTTON_TEXTS;
+        const entry = await waitFor(() => findByText(texts, vacancyActionRoot()) || getModal() || isCaptchaPage(), state.pending.repeat ? 1500 : CONFIG.UI_TIMEOUT);
+        if (!canAct() || isCaptchaPage()) {
+            return;
+        }
+        if (!getModal()) {
+            if (!entry) {
+                return skipPending(state.pending.repeat ?
+                    'Нет доступного резюме: нет кнопки «Отклик другим резюме»' : 'Нет кнопки отклика');
+            }
+            state.pending.stage = 'form';
+            saveState();
+            click(entry);
+        }
+    }
+    // У некоторых вариантов выдачи «Вы откликнулись» открывает промежуточное окно.
+    // Кнопку другого резюме обрабатываем и там, а не только на странице вакансии.
+    if (state.pending.repeat && !hasResponseForm() && getModal()) {
+        const other = findByText(CONFIG.OTHER_RESUME_TEXTS, getModal());
+        if (other) {
+            state.pending.stage = 'form';
+            saveState();
+            click(other);
+            await sleep(400);
+        }
+    }
+    await waitFor(() => hasResponseForm() ||
+        findByText(CONFIG.CONFIRM_APPLY_TEXTS, responseRoot()) ||
+        isOnTestPage() || hasTestModal() || isExternalRedirectModal() ||
+        isCaptchaPage() || newApplicationVisible() || newSuccessNoticeVisible());
+    if (!canAct() || isCaptchaPage()) {
+        return;
+    }
+    if (newApplicationVisible() || newSuccessNoticeVisible()) {
+        finishPending(true, 'HH подтвердил доставку резюме');
+        returnToSearch();
+        return;
+    }
+    if (isOnTestPage() || hasTestModal()) {
+        return skipPending('Тест или анкета');
+    }
+    if (isExternalRedirectModal()) {
+        return skipPending('Отклик на внешнем сайте');
+    }
+    const confirm = findByText(CONFIG.CONFIRM_APPLY_TEXTS, responseRoot());
+    if (confirm) {
+        click(confirm);
+        await sleep(800);
+        await waitFor(() => hasResponseForm() || isOnTestPage() || isCaptchaPage());
+    }
+    if (!canAct() || isCaptchaPage()) {
+        return;
+    }
+    if (isOnTestPage() || hasTestModal()) {
+        return skipPending('Тест или анкета');
+    }
+    if (!hasResponseForm()) {
+        return skipPending('Не появилась форма отклика');
+    }
+    statusMessage = 'Форма отклика найдена';
+    updatePanel();
+    selectAvailableResume();
+    const letter = await fillCoverLetter();
+    if (!canAct() || isCaptchaPage()) {
+        return;
+    }
+    if (letter === 'failed') {
+        return skipPending('Не удалось заполнить сопроводительное');
+    }
+    await sleep(400);
+    statusMessage = 'Жду доступную кнопку отправки';
+    updatePanel();
+    const submit = await waitFor(() => findSubmit() || isCaptchaPage(), 5000);
+    if (!canAct() || isCaptchaPage()) {
+        return;
+    }
+    if (!submit || hasFormError()) {
+        return skipPending('Кнопка отправки недоступна или ошибка формы');
+    }
+    const modalBefore = getModal();
+    const noticeBefore = successNoticeVisible();
+    state.pending.stage = 'submitting';
+    state.pending.submitAttempted = true;
+    state.pending.noticeBeforeSubmit = noticeBefore;
+    statusMessage = 'Нажимаю «' + (submit.innerText || submit.textContent || submit.value || 'Откликнуться') + '»';
+    saveState();
+    // Получаем текущий элемент повторно на случай обновления формы после ввода письма.
+    if (!click(findSubmit() || submit)) {
+        state.pending.stage = 'form';
+        state.pending.submitAttempted = false;
+        saveState();
+        return skipPending('Кнопка отправки изменилась или недоступна');
+    }
+    statusMessage = 'Кнопка нажата, жду ответ HH';
+    updatePanel();
+    const outcome = await waitFor(() => {
+        if (isCaptchaPage()) {
+            return 'captcha';
+        }
+        if (newSuccessNoticeVisible() || newApplicationVisible()) {
+            return 'sent';
+        }
+        if (isOnTestPage() || hasTestModal()) {
+            return 'test';
+        }
+        if (hasFormError()) {
+            return 'error';
+        }
+        if (modalBefore && (!modalBefore.isConnected || !visible(modalBefore)) && !getModal()) {
+            return 'closed';
+        }
+        return null;
+    });
+    if (!canAct() || outcome === 'captcha') {
+        return;
+    }
+    if (outcome === 'test') {
+        return skipPending('Тест после кнопки отклика');
+    }
+    if (outcome === 'closed') {
+        // Даём HH время показать ошибку/тест вместо закрывшейся формы.
+        await sleep(800);
+        if (!canAct() || isCaptchaPage()) {
+            return;
+        }
+        if (newSuccessNoticeVisible() || newApplicationVisible()) {
+            finishPending(true, 'HH подтвердил доставку резюме');
+            returnToSearch();
+            return;
+        }
+        if (isOnTestPage() || hasTestModal()) {
+            return skipPending('Тест после кнопки отклика');
+        }
+        if (hasFormError()) {
+            return skipPending('Ошибка после отправки');
+        }
+    }
+    if (outcome === 'sent' || outcome === 'closed') {
+        finishPending(true, 'Форма отправлена, HH подтвердил отклик или закрыл форму');
+        returnToSearch();
+    } else {
+        await skipPending(outcome === 'error' ? 'Ошибка отправки' : 'Нет подтверждения отправки');
+    }
+}
+
+function searchPageKey(href) {
+    const url = new URL(href, location.href);
+    url.hash = '';
+    if (!url.searchParams.has('page')) {
+        url.searchParams.set('page', '0');
+    }
+    url.searchParams.sort();
+    return url.href;
+}
+function rememberSearchPage() {
+    if (!isOnSearchPage()) {
+        return;
+    }
+    state.searchUrl = location.href;
+    const key = searchPageKey(location.href);
+    if (!state.visitedSearchUrls.includes(key)) {
+        state.visitedSearchUrls.push(key);
+    }
+    saveState();
+}
+function findNextPageUrl() {
+    const current = new URL(location.href);
+    const currentPage = Number(current.searchParams.get('page') || 0);
+    const candidates = [];
+    for (const control of actions()) {
+        if (!enabled(control) || control.getAttribute('aria-current') === 'page') {
+            continue;
+        }
+        const qa = control.getAttribute('data-qa') || '';
+        const rel = control.getAttribute('rel') || '';
+        const caption = label(control);
+        const next = rel.split(/\s+/).includes('next') ||
+            ['pager-next', 'number-pages-next'].includes(qa) ||
+            ['далее', 'следующая', 'следующая страница', 'next', 'next page'].includes(caption);
+        const number = /^\d+$/.test(caption) ? Number(caption) : null;
+        let index = null;
+        const href = control.getAttribute('href');
+        if (href) {
+            let link;
+            try {
+                link = new URL(href, location.href);
+            } catch (error) {
+                continue;
+            }
+            if (!/(^|\.)hh\.ru$/.test(link.hostname) || !link.pathname.startsWith('/search/vacancy')) {
+                continue;
+            }
+            const value = link.searchParams.get('page');
+            if (value !== null && /^\d+$/.test(value) && (next || number !== null || /pager|pagination/.test(qa))) {
+                index = Number(value);
+            }
+        } else if (number !== null && control.closest(
+            '[data-qa*="pager"], [data-qa*="pagination"], nav, [class*="pager"], [class*="pagination"]')) {
+            index = number - 1; // В интерфейсе 1, 2, 3; в адресе HH — page=0, 1, 2.
+        } else if (next) {
+            index = currentPage + 1;
+        }
+        if (index === null || index <= currentPage) {
+            continue;
+        }
+        // Меняем только номер: текст поиска, регион и остальные фильтры сохраняются.
+        const destination = new URL(current.href);
+        destination.hash = '';
+        destination.searchParams.set('page', String(index));
+        if (!state.visitedSearchUrls.includes(searchPageKey(destination.href))) {
+            candidates.push({ index, url: destination.href });
+        }
+    }
+    candidates.sort((a, b) => a.index - b.index);
+    return candidates.length ? candidates[0].url : null;
+}
+function goToNextSearchPage() {
+    const next = findNextPageUrl();
+    if (!next || !canAct()) {
+        return false;
+    }
+    state.searchUrl = next;
+    statusMessage = 'Перехожу на страницу ' + (Number(new URL(next).searchParams.get('page')) + 1);
+    saveState();
+    navigating = true;
+    location.assign(next);
+    return true;
+}
+
+async function runLoop() {
+    if (loopActive) {
+        return;
+    }
+    loopActive = true;
+    updatePanel();
+    try {
+        for (let iteration = 0; canAct() && state.responseCount < CONFIG.MAX_RESPONSES && iteration < 1000; iteration++) {
+            if (isCaptchaPage()) {
+                statusMessage = 'Введи капчу вручную';
+                updatePanel();
+                await sleep(1000);
+                continue;
+            }
+            statusMessage = '';
+            if (state.pending) {
+                await processPending();
+                if (!canAct()) {
+                    return;
+                }
+                if (state.pending) { await sleep(500); continue; }
+                await sleep(CONFIG.MIN_DELAY + Math.floor(Math.random() * (CONFIG.MAX_DELAY - CONFIG.MIN_DELAY)));
+                continue;
+            }
+            if (!isOnSearchPage()) {
+                returnToSearch();
+                return;
+            }
+            rememberSearchPage();
+            let target = findNextTarget();
+            if (!target) {
+                window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+                await sleep(1500);
+                if (!canAct()) {
+                    return;
+                }
+                target = findNextTarget();
+                if (!target) {
+                    if (goToNextSearchPage()) {
+                        return;
+                    }
+                    break;
+                }
+            }
+            await openTarget(target);
+        }
+        if (!navigating) {
+            state.running = false;
+            statusMessage = 'Завершено';
+            saveState();
+        }
+    } catch (error) {
+        state.running = false;
+        statusMessage = error.message;
+        saveState();
+        console.error('[HH Bot]', error);
+    } finally {
+        loopActive = false;
+        updatePanel();
+    }
+}
+function startAutoResponse() {
+    if (state.running || loopActive) {
+        return;
+    }
+    if (!isOnSearchPage()) {
+        statusMessage = 'Запускай со страницы поиска вакансий';
+        updatePanel();
+        return;
+    }
+    state = { running: true, responseCount: 0, skippedCount: 0,
+        processedIds: [], processedKeys: [], visitedSearchUrls: [], searchUrl: location.href,
+        pending: null, lastResult: '' };
+    document.querySelectorAll('[data-hh-bot-processed]').forEach(card => {
+        delete card.dataset.hhBotProcessed;
+        card.style.opacity = '';
+        card.style.outline = '';
+    });
+    statusMessage = '';
+    navigating = false;
+    saveState();
+    void runLoop();
+}
+function stopAutoResponse() {
+    state.running = false;
+    statusMessage = 'Остановлено';
+    saveState();
+}
+
+function updatePanel() {
+    const status = document.getElementById('hh-bot-status');
+    if (status) {
+        status.textContent = 'Отправлено: ' + state.responseCount + ' / ' + CONFIG.MAX_RESPONSES +
+            ' | Пропущено: ' + state.skippedCount + ' | Страниц: ' + state.visitedSearchUrls.length +
+            (state.running ? ' | ▶' : '') + (state.lastResult ? '\n' + state.lastResult : '') +
+            (statusMessage ? '\n' + statusMessage : '');
+    }
+    const start = document.getElementById('hh-bot-start');
+    if (start) {
+        start.disabled = state.running || loopActive;
+    }
+    // Индикатор работы на свёрнутой таблетке
+    const header = document.getElementById('hh-bot-header');
+    if (header) {
+        header.style.background = state.running ? '#d1f7d6' : '#eef2ff';
+    }
+}
+
+// --- Панель управления: перетаскивание и сворачивание ---
+const PANEL_UI_KEY = 'hh_bot_panel_ui';
+
+function addControlPanel() {
+    if (document.getElementById('hh-bot-panel')) {
+        return;
+    }
+
+    function loadPanelUI() {
+        try {
+            const raw = localStorage.getItem(PANEL_UI_KEY);
+            return raw ? JSON.parse(raw) : {};
+        } catch (e) { return {}; }
+    }
+    function savePanelUI(ui) {
+        try { localStorage.setItem(PANEL_UI_KEY, JSON.stringify(ui)); } catch (e) {}
+    }
+
+    const savedUI = loadPanelUI();
+    let collapsed = !!savedUI.collapsed;
+
+    const panel = document.createElement('div');
+    panel.id = 'hh-bot-panel';
+    panel.style.cssText = 'position:fixed;z-index:2147483647;background:#fff;color:#222;' +
+        'border:1px solid #ccc;border-radius:8px;box-shadow:0 2px 10px #0003;' +
+        'font:13px sans-serif;display:flex;flex-direction:column;gap:0;' +
+        'min-width:260px;max-width:360px;overflow:hidden';
+
+    if (typeof savedUI.left === 'number' && typeof savedUI.top === 'number') {
+        panel.style.left = savedUI.left + 'px';
+        panel.style.top = savedUI.top + 'px';
+    } else {
+        panel.style.bottom = '20px';
+        panel.style.right = '20px';
+    }
+
+    // ---- Шапка (drag handle + кнопка сворачивания) ----
+    const header = document.createElement('div');
+    header.id = 'hh-bot-header';
+    header.style.cssText = 'display:flex;align-items:center;justify-content:space-between;' +
+        'gap:8px;padding:5px 8px;background:#eef2ff;border-bottom:1px solid #dde3ec;' +
+        'cursor:move;user-select:none;border-radius:7px 7px 0 0';
+
+    const title = document.createElement('span');
+    title.textContent = '🤖 HH Bot';
+    title.style.cssText = 'font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.textContent = '−';
+    toggleBtn.style.cssText = 'background:transparent;border:0;cursor:pointer;' +
+        'font-size:16px;font-weight:700;line-height:1;padding:0 6px;color:#555;' +
+        'border-radius:3px;flex-shrink:0';
+
+    header.append(title, toggleBtn);
+
+    // ---- Тело (status + кнопки) ----
+    const body = document.createElement('div');
+    body.style.cssText = 'padding:10px;display:flex;flex-direction:column;gap:6px';
+
+    const status = document.createElement('div');
+    status.id = 'hh-bot-status';
+    status.style.cssText = 'white-space:pre-wrap;font-size:12px';
+
+    const start = document.createElement('button');
+    start.id = 'hh-bot-start';
+    start.textContent = '▶ Запустить автоотклик 2.6';
+    start.style.cssText = 'background:#0d6efd;color:#fff;border:0;border-radius:4px;' +
+        'padding:8px;cursor:pointer';
+    start.onclick = startAutoResponse;
+
+    const stop = document.createElement('button');
+    stop.textContent = '■ Остановить';
+    stop.style.cssText = 'background:#dc3545;color:#fff;border:0;border-radius:4px;' +
+        'padding:8px;cursor:pointer';
+    stop.onclick = stopAutoResponse;
+
+    body.append(status, start, stop);
+    panel.append(header, body);
+
+    // ---- Визуальное состояние (свёрнуто / развёрнуто) ----
+    function applyVisualState() {
+        if (collapsed) {
+            body.style.display = 'none';
+            panel.style.minWidth = '0';
+            panel.style.maxWidth = 'none';
+            title.textContent = '🤖 HH';
+            toggleBtn.textContent = '+';
+            toggleBtn.title = 'Развернуть';
+            header.style.borderBottom = '0';
+            header.style.borderRadius = '7px';
+            header.style.padding = '6px 10px';
+            header.title = 'Нажми, чтобы развернуть. Перетащи, чтобы переместить.';
+        } else {
+            body.style.display = '';
+            panel.style.minWidth = '260px';
+            panel.style.maxWidth = '360px';
+            title.textContent = '🤖 HH Bot';
+            toggleBtn.textContent = '−';
+            toggleBtn.title = 'Свернуть';
+            header.style.borderBottom = '1px solid #dde3ec';
+            header.style.borderRadius = '7px 7px 0 0';
+            header.style.padding = '5px 8px';
+            header.title = 'Перетащи за шапку, чтобы переместить.';
+        }
+    }
+    applyVisualState();
+
+    function persistUI() {
+        const rect = panel.getBoundingClientRect();
+        savePanelUI({
+            left: Math.round(rect.left),
+            top: Math.round(rect.top),
+            collapsed: collapsed
+        });
+    }
+
+    // Не даём панели уехать за пределы экрана
+    function ensureInViewport() {
+        const rect = panel.getBoundingClientRect();
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        let newLeft = rect.left;
+        let newTop = rect.top;
+        if (rect.right > vw) newLeft = Math.max(8, vw - rect.width - 8);
+        if (rect.bottom > vh) newTop = Math.max(8, vh - rect.height - 8);
+        if (rect.left < 0) newLeft = 8;
+        if (rect.top < 0) newTop = 8;
+        if (newLeft !== rect.left || newTop !== rect.top) {
+            panel.style.left = newLeft + 'px';
+            panel.style.top = newTop + 'px';
+            panel.style.right = 'auto';
+            panel.style.bottom = 'auto';
+            return true;
+        }
+        return false;
+    }
+
+    // ---- Логика перетаскивания ----
+    let dragging = false;
+    let moved = false;
+    let startX = 0, startY = 0;
+    let panelLeft = 0, panelTop = 0;
+
+    function beginDrag(e) {
+        if (e.button !== 0) return; // только левая кнопка
+        if (e.target === toggleBtn || toggleBtn.contains(e.target)) return;
+        e.preventDefault();
+
+        const rect = panel.getBoundingClientRect();
+        panel.style.left = rect.left + 'px';
+        panel.style.top = rect.top + 'px';
+        panel.style.right = 'auto';
+        panel.style.bottom = 'auto';
+
+        dragging = true;
+        moved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        panelLeft = rect.left;
+        panelTop = rect.top;
+
+        document.addEventListener('mousemove', onDragMove);
+        document.addEventListener('mouseup', endDrag);
+    }
+
+    function onDragMove(e) {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+        const rect = panel.getBoundingClientRect();
+        const maxLeft = Math.max(0, window.innerWidth - rect.width);
+        const maxTop = Math.max(0, window.innerHeight - rect.height);
+        const newLeft = Math.max(0, Math.min(panelLeft + dx, maxLeft));
+        const newTop = Math.max(0, Math.min(panelTop + dy, maxTop));
+        panel.style.left = newLeft + 'px';
+        panel.style.top = newTop + 'px';
+    }
+
+    function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        document.removeEventListener('mousemove', onDragMove);
+        document.removeEventListener('mouseup', endDrag);
+
+        if (moved) {
+            persistUI();
+            return;
+        }
+        // Не двигали → считаем кликом: если свёрнуто, разворачиваем
+        if (collapsed) {
+            collapsed = false;
+            applyVisualState();
+            ensureInViewport();
+            persistUI();
+        }
+    }
+
+    header.addEventListener('mousedown', beginDrag);
+
+    // Кнопка "−/+": работает в обоих состояниях
+    toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        collapsed = !collapsed;
+        applyVisualState();
+        if (!collapsed) ensureInViewport();
+        persistUI();
+    });
+
+    document.body.append(panel);
+
+    // Если панель восстановлена из сохранённой позиции — проверяем, что она в экране
+    if (typeof savedUI.left === 'number') {
+        ensureInViewport();
+    }
+
+    updatePanel();
+}
+
+loadState();
+addControlPanel();
+if (state.running) {
+    setTimeout(() => void runLoop(), 1500);
+}
+
+})();

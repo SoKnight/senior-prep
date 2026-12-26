@@ -1,0 +1,31 @@
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+*.swp
+*.swo
+*.tmp
+*.bak
+.idea/
+.vscode/
+
+# Obsidian local ephemeral UI state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# Local secrets & logs
+.env
+.env.*
+*.log
+
+# Accidental large raw recordings dropped into interviews/
+interviews/*.mp3
+interviews/*.m4a
+interviews/*.wav
+interviews/*.ogg
+interviews/*.mp4
+interviews/*.mkv
+interviews/*.webm
