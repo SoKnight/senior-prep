@@ -17,8 +17,9 @@ senior-prep/
 ├── .gitignore                     # Игнор OS/IDE/Obsidian cache, секретов и случайных аудио/видео в interviews/
 ├── .gitattributes                 # LF для текстов, binary для PDF/картинок/MKV
 ├── README.md
-├── notebooklm/                    # 9 готовых .md-паков (1 пак = 1 тематический Audio Overview)
+├── notebooklm/                    # 10 готовых .md-паков (1 пак = 1 тематический Audio Overview)
 │   ├── 01-java-kotlin-jvm-core.md
+│   ├── 01b-modern-java-25-kotlin-2.5.md # Новые фичи Java 17–25 LTS и Kotlin 2.0–2.5
 │   ├── 02-concurrency-and-jmm.md
 │   ├── 03-databases-sql-transactions.md
 │   ├── 04-spring-webflux-kafka-microservices.md
@@ -29,6 +30,7 @@ senior-prep/
 │   ├── 08-senior-gaps.md          # Сеньорский добор + правки ошибок из конспектов + JVM Profiling & Net
 │   └── system-design-pdfs/        # 6 PDF-слайдов курса SD с чистыми именами
 ├── obsidian/                      # Полный локальный Vault (схемы, правка заметок)
+│   ├── 01b-modern-java-25-kotlin-2.5.md # Зеркало modern Java/Kotlin пака
 │   ├── 05b-system-design-cases.md # Зеркало разборов SD
 │   ├── 08-senior-gaps.md          # Зеркало 8-го пака
 │   ├── notion/                    # Копия export/ (52 .md + 154 assets/ + manifest.json)
@@ -50,6 +52,7 @@ senior-prep/
 | Файл | Тема | Источников | Слов | Размер |
 | --- | --- | ---: | ---: | ---: |
 | `01-java-kotlin-jvm-core.md` | 01 · Java, Kotlin & JVM Core | 8 | 28 288 | 362.1 КБ |
+| `01b-modern-java-25-kotlin-2.5.md` | 01b · Modern Java (17 → 25 LTS) & Kotlin (2.0 → 2.5) | 1 | 2 514 | 23.9 КБ |
 | `02-concurrency-and-jmm.md` | 02 · Concurrency & Java Memory Model | 8 | 6 941 | 90.7 КБ |
 | `03-databases-sql-transactions.md` | 03 · Databases, SQL & Transactions | 8 | 16 538 | 209.5 КБ |
 | `04-spring-webflux-kafka-microservices.md` | 04 · Spring, WebFlux, Kafka & Microservices | 12 | 24 859 | 321.9 КБ |
@@ -58,7 +61,7 @@ senior-prep/
 | `06-architecture-review-algos-infra.md` | 06 · Patterns, Algorithms, Code Review & Infra | 10 | 19 862 | 246.2 КБ |
 | `07-roadmap-checklist-employment.md` | 07 · Roadmap, Чек-лист & Трудоустройство (Этап 3) | 14 | 8 367 | 104.4 КБ |
 | `08-senior-gaps.md` | 08 · Senior Gaps (Hibernate, Boot 3+, Kafka Prod, Concurrency, Kotlin, PG, K8s, Testing, JVM Profiling & Net) | 1 | 7 028 | 76.6 КБ |
-| **Итого** | **9 паков (52 Notion + 16 `.docx` + 5 SD `.docx` + SD кейсы + Senior добор)** | **75** | **125 282** | **1569.5 КБ** |
+| **Итого** | **10 паков (52 Notion + 16 `.docx` + 5 SD `.docx` + Modern JVM + SD кейсы + Senior добор)** | **76** | **127 796** | **1593.4 КБ** |
 
 ---
 
@@ -66,7 +69,7 @@ senior-prep/
 
 | Блокнот | Что загрузить |
 | --- | --- |
-| **`☕ Tech Core`** | `01`, `02`, `03`, `04`, `06`, `08` + твоё резюме **PDF** |
+| **`☕ Tech Core`** | `01`, `01b`, `02`, `03`, `04`, `06`, `08` + твоё резюме **PDF** |
 | **`🗺️ System Design`** | `05-system-design.md` + `05b-system-design-cases.md` + 6 PDF-слайдов из `notebooklm/system-design-pdfs/` + `interviews/practice-roadmap.md` |
 | **`💼 Interviews & HH`** | `07-roadmap-checklist-employment.md` + `interviews/star-stories.md` + твоё резюме **PDF** *(+ будущие выгрузки вакансий с `hh.ru` и заполненные разборы собесов)* |
 
